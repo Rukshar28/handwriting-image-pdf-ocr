@@ -31,3 +31,56 @@ handwriting-image-pdf-ocr/
 ├── requirements.txt    # Python dependencies
 ├── .gitignore          # Excludes .env and virtual environment files
 └── README.md           # Project documentation
+```
+
+---
+
+## Setup & Installation
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/Rukshar28/handwriting-image-pdf-ocr.git
+cd handwriting-image-pdf-ocr
+```
+
+### 2. Create and Activate a Virtual Environment
+**Windows (PowerShell):**
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+**macOS / Linux:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+Create a `.env` file in the root directory and add your Google Gemini API key:
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+---
+
+## Running the Application
+
+Start the Streamlit server from your terminal:
+```bash
+streamlit run app.py
+```
+The app will open automatically in your default browser at `http://localhost:8501`.
+
+---
+
+## Usage
+
+1. Launch the application and upload a handwritten note image, scanned document, or PDF file.
+2. Select your desired extraction or analysis mode.
+3. View the extracted text side-by-side with your uploaded file and copy or download the output.
