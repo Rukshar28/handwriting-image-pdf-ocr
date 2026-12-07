@@ -113,7 +113,7 @@ if uploaded:
     col1, col2 = st.columns(2)
     with col1:
         st.subheader(f"Detected Text/Ink Regions (Page 1 of {len(pages)})")
-        st.image(annotated_img, use_container_width=True)
+        st.image(annotated_img, width="stretch")
 
     with col2:
         st.subheader("Extracted Text & Analysis")
