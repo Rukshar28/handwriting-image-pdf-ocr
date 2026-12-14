@@ -136,7 +136,7 @@ if uploaded:
                             else "First extract and transcribe ALL visible text accurately (both handwritten "
                             "and printed), then provide a clean, structured bullet-point summary of the content."
                         )
-
+                        used_model = "PyMuPDF (native text)"
                         all_pages_text = []
                         for page_idx, (page_img, native_text) in enumerate(pages, start=1):
                             # Fast-path: if it's a digital PDF with embedded text and Exact Transcription is selected
@@ -156,6 +156,7 @@ if uploaded:
                                             contents=[prompt, page_img],
                                         )
                                         page_text = response.text.strip().replace(r"$\rightarrow$", "->")
+                                        used_model = model_name
                                         break
                                     except Exception as model_err:
                                         last_error = model_err
@@ -177,6 +178,13 @@ if uploaded:
                             data=extracted_text,
                             file_name="extracted_text.txt",
                             mime="text/plain",
+                        )
+                        st.caption(f"Processed using `{used_model}`")
+                        st.download_button(
+                            "Download Markdown (.md)",
+                            data=extracted_text,
+                            file_name="extracted_notes.md",
+                            mime="text/markdown",
                         )
 
                         metrics = compute_metrics(boxes, extracted_text)
